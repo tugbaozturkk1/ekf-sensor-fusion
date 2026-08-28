@@ -27,13 +27,32 @@ Bu proje, dönen bir aracın (bisiklet kinematiği modeli) gürültülü sensör
 ## ⚙️ Matematiksel Model
 
 ### Durum Vektörü
-$$x = \begin{bmatrix} x & y & \theta & v \end{bmatrix}^T$$
+
+$$
+x = \begin{bmatrix} x & y & \theta & v \end{bmatrix}^T
+$$
 
 ### Bisiklet Kinematik Hareket Modeli
-$$\begin{aligned} x_{k+1} &= x_k + v_k \cos(\theta_k) \Delta t \\ y_{k+1} &= y_k + v_k \sin(\theta_k) \Delta t \\ \theta_{k+1} &= \theta_k + \omega \Delta t \\ v_{k+1} &= v_k \end{aligned}$$
+
+$$
+\begin{aligned}
+x_{k+1} &= x_k + v_k \cos(\theta_k) \Delta t \\
+y_{k+1} &= y_k + v_k \sin(\theta_k) \Delta t \\
+\theta_{k+1} &= \theta_k + \omega \Delta t \\
+v_{k+1} &= v_k
+\end{aligned}
+$$
 
 ### Jacobian Matrisi ($F_j$)
-$$F_j = \begin{bmatrix}  1 & 0 & -v \sin(\theta)\Delta t & \cos(\theta)\Delta t \\ 0 & 1 & v \cos(\theta)\Delta t & \sin(\theta)\Delta t \\ 0 & 0 & 1 & 0 \\ 0 & 0 & 0 & 1  \end{bmatrix}$$
+
+$$
+F_j = \begin{bmatrix} 
+1 & 0 & -v \sin(\theta)\Delta t & \cos(\theta)\Delta t \\
+0 & 1 & v \cos(\theta)\Delta t & \sin(\theta)\Delta t \\
+0 & 0 & 1 & 0 \\
+0 & 0 & 0 & 1 
+\end{bmatrix}
+$$
 
 ---
 
